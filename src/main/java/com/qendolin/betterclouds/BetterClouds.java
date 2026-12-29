@@ -106,21 +106,6 @@ public class BetterClouds extends BetterCloudsStatic {
                     .execute(() -> client.execute(Commands::sendHardwareMaybeIncompatibleChatMessage));
             }
             //? if >=1.21.6 {
-            if (ModLoaded.LUNAR && ConfigManager.instance().lunarSucksMessageEnabled && firstJoin.get()) {
-                CompletableFuture.delayedExecutor(5, TimeUnit.SECONDS)
-                    .execute(() -> client.execute(() -> {
-                        URI prismURL = URI.create("https://prismlauncher.org/");
-                        URI modrinthURL = URI.create("https://modrinth.com/app");
-                        ChatUtil.debugChatMessage(Text.literal("Lunar Client sucks! Use ")
-                            .append(Text.literal("[Prism]").styled(style -> style.withClickEvent(
-                                new ClickEvent.OpenUrl(prismURL)).withColor(Formatting.GREEN).withUnderline(true)))
-                                .append(Text.literal(" or ")
-                            .append(Text.literal("[Modrinth]").styled(style -> style.withClickEvent(
-                                new ClickEvent.OpenUrl(modrinthURL)).withColor(Formatting.GREEN).withUnderline(true)))
-                                    .append(" instead!"))
-                        );
-                    }));
-            }
             //?}
             if (RenderDoc.isAvailable()) {
                 ChatUtil.debugChatMessage("renderdoc.load.ready", RenderDoc.getAPIVersion());
